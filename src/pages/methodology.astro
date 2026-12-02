@@ -25,7 +25,7 @@ const RUBRIC_DESC = [
 
 <BaseLayout
   title="How Scoring Works | Frankly Inspired"
-  description="The methodology behind Frankly Inspired's free check-up and the InstitutionalOS Health Index: the seven dimensions, the evidence rubric, every question and its research basis, and how your data is handled."
+  description="The methodology behind Frankly Inspired's free check-up and the Diagnostic: the seven dimensions, the evidence rubric, every question and its research basis, and how your data is handled."
   footerVariant="home"
 >
   <Header variant="full" />
@@ -42,7 +42,7 @@ const RUBRIC_DESC = [
     <section class="section alt-bg">
       <div class="container narrow method">
         <h2 class="subhead">1. The seven dimensions</h2>
-        <p>The InstitutionalOS Health Index rates an organization on seven dimensions. Together they cover what a funder, board, or auditor would examine to judge whether an organization can last.</p>
+        <p>The check-up and the Diagnostic rate an organization on seven dimensions. Together they cover what a funder, board, or auditor would examine to judge whether an organization can last.</p>
         <ol class="method-dims">
           {DIMENSIONS.map((d) => <li><a href={`/consulting#${d.anchor}`}>{d.label}</a></li>)}
         </ol>
@@ -159,12 +159,12 @@ const RUBRIC_DESC = [
         <h2 class="subhead" id="glossary">9. Terms we use</h2>
         <p>One word for each idea, used the same way on this site, in InstitutionalOS, in client reports, and in every proposal.</p>
         <dl class="glossary">
-          <dt>Health Index</dt><dd>Your scores on the seven dimensions, 0 to 100, from the free check-up (self-reported) or the Diagnostic (verified).</dd>
+          <dt>Overall score</dt><dd>Your scores on the seven dimensions, 0 to 100, from the free check-up (self-reported) or the Diagnostic (verified).</dd>
           <dt>Leader survey</dt><dd>The same 21 practices as the free self-assessment, answered privately by the executive director, board members, and senior staff. Shown beside the verified score, with how far apart the answers are.</dd>
           <dt>Evidence</dt><dd>Something a funder or board could check: a filed 990, an adopted policy, board minutes, outcome data, an observed practice.</dd>
           <dt>Stage</dt><dd>Build, Fund, or Sustain. It sets which dimensions weigh most and which gates apply.</dd>
           <dt>Decision gate</dt><dd>A minimum score on a critical dimension for your stage. A strong average can't make up for a failed gate.</dd>
-          <dt>Binding constraint</dt><dd>The one gap most likely to stall your next funding, growth, or leadership decision. Chosen by the gates first, then by what other gaps depend on, then by what the decision requires; not simply your lowest score.</dd>
+          <dt>The gap that will break first</dt><dd>The one gap most likely to stall your next funding, growth, or leadership decision. Chosen by the gates first, then by what other gaps depend on, then by what the decision requires; not simply your lowest score.</dd>
           <dt>Next in line</dt><dd>The constraint we'd work on after this one, named so nothing is hidden.</dd>
           <dt>90-Day Improvement Plan</dt><dd>One target for the gap that will break first, a baseline, and three to six actions, each with an owner, a date, and the evidence that will show it's done.</dd>
           <dt>Weekly check-in</dt><dd>Fifteen minutes: what got done, what's blocked, what evidence was added, what decision is needed, what happens next.</dd>

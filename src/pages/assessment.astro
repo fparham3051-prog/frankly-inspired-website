@@ -67,6 +67,7 @@ import ArcSection from '../components/ArcSection.astro';
         <!-- ============ RESULTS (rendered by the script below) ============ -->
         <div class="assessment-results" id="assessment-results" hidden>
           <p class="print-only board-brief-head"><strong>Board brief: Free Check-up results</strong><br /><span id="brief-date"></span> &middot; Frankly Inspired and Associates &middot; franklyinspired.associates</p>
+          <div class="results-card-wrap" id="results-card"></div>
           <div class="results-score">
             <span class="results-score-num" id="results-score-num"></span>
             <span class="results-score-band" id="results-score-band"></span>
@@ -140,6 +141,7 @@ import ArcSection from '../components/ArcSection.astro';
   mountTriggerPicker(document.getElementById('assessment-form') as HTMLFormElement | null, 'self-assessment');
   enableStepper(document.getElementById('assessment-form') as HTMLFormElement | null);
   import { recommend, shortAnswer, situationHtml, type Rec } from '../scripts/situation';
+  import { cardHtml, wireCard, nextStep } from '../scripts/resultCard';
   import { enableCheckupSave } from '../scripts/checkupSave';
   const saver = enableCheckupSave(document.getElementById('assessment-form') as HTMLFormElement | null);
   import { recordAnswers, loadProfile, sealSummary } from '../scripts/healthEngine';
@@ -401,6 +403,22 @@ import ArcSection from '../components/ArcSection.astro';
       legacy: legacy ? { met: legacy.met, total: legacy.total, missing: legacy.items.filter((i) => !i.met).map((i) => i.short) } : null,
     };
     const rec = recommend(sitIn);
+
+    // The forwardable card goes first: path, the gap, the answer, the next step.
+    const cardEl = document.getElementById('results-card');
+    if (cardEl) {
+      const card = {
+        pathName: measured.path ? STAGES[measured.path].name : '',
+        pathFull: measured.path ? STAGES[measured.path].full : '',
+        gapLabel: gap.label,
+        gapPct: lowest.pct,
+        answer: shortAnswer(sitIn),
+        next: nextStep(rec, measured.path ? STAGES[measured.path].name : ''),
+        date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+      };
+      cardEl.innerHTML = cardHtml(card);
+      wireCard(cardEl, card);
+    }
 
     if (priorityEl) priorityEl.innerHTML = '';
     if (form) recordAnswers('self-assessment', form, pct);

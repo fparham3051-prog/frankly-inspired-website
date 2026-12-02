@@ -4,6 +4,10 @@
 // with a one-line read and a link to the free check-up to confirm it.
 // Runs entirely in the browser; nothing is sent or stored.
 import SevenMark from './SevenMark.astro';
+// inline: on the check-up page itself. The button then opens the full
+// check-up below instead of linking to it.
+interface Props { inline?: boolean }
+const { inline = false } = Astro.props;
 const AREAS = ['Direction', 'Proof of results', 'Revenue', 'Leadership', 'Operations', 'Partnerships', 'Governance'];
 const QUESTIONS: { q: string; options: [string, number][] }[] = [
   { q: 'What worries you most this year?', options: [['Making the budget work next quarter', 2], ['Everything still runs through me', 3], ["We can't show funders what changed", 1], ['Whether the board is really steering', 6]] },
@@ -20,7 +24,7 @@ const READS = [
   'Governance: policies, filings, and an engaged board are the first things a serious funder checks.',
 ];
 ---
-<div class="gap-picker" data-gap-picker data-reads={JSON.stringify(READS)} data-areas={JSON.stringify(AREAS)}>
+<div class="gap-picker" data-gap-picker data-inline={inline ? '1' : ''} data-reads={JSON.stringify(READS)} data-areas={JSON.stringify(AREAS)}>
   <div class="gp-questions">
     {QUESTIONS.map((g, qi) => (
       <fieldset class="gp-q">
@@ -36,8 +40,10 @@ const READS = [
   <div class="gp-result" aria-live="polite">
     <div class="gp-dial"><SevenMark size={150} filled={0} /></div>
     <p class="gp-read" data-gp-read>Answer the three questions and the dial will show which area is most likely to break first.</p>
-    <a class="btn btn-primary gp-cta" href="/assessment" data-track="tool_start" data-tool="gap-picker" hidden data-gp-cta>Confirm it in the free check-up</a>
-    <p class="gp-note">A first guess from three answers. The 7-minute check-up scores all seven areas.</p>
+    {inline
+      ? <button type="button" class="btn btn-primary gp-cta" data-track="checkup_confirm" hidden data-gp-cta>Confirm it: about 6 minutes</button>
+      : <a class="btn btn-primary gp-cta" href="/assessment" data-track="tool_start" data-tool="gap-picker" hidden data-gp-cta>Confirm it in the free check-up</a>}
+    <p class="gp-note">A first read from three answers. The full check-up scores all seven areas and gives you a 90-day plan.</p>
   </div>
 </div>
 <script>
@@ -63,11 +69,14 @@ const READS = [
       const why = rest.join(': ');
       readEl.innerHTML = '<span class="gp-label">Most likely to break first</span><strong class="gp-area">' + name + '</strong>' + why.charAt(0).toUpperCase() + why.slice(1);
       cta.hidden = false;
+      // Remembered so the check-up page can skip straight to "confirm it".
+      try { localStorage.setItem('fi_first_read', JSON.stringify({ area: top, name, at: Date.now() })); } catch { /* optional */ }
       try { (window as any).fiTrack && (window as any).fiTrack('gap_picker_done', { area: top }); } catch { /* optional */ }
     });
+    if (root.dataset.inline) cta.addEventListener('click', () => root.dispatchEvent(new CustomEvent('gp:continue', { bubbles: true })));
   });
 </script>
-<style>
+<style is:global>
   .gap-picker { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; align-items: start; margin-top: 1.5rem; }
   .gp-q { border: 0; margin: 0 0 1.1rem; padding: 0; }
   .gp-q legend { font-weight: 600; color: var(--navy); margin-bottom: 0.55rem; font-size: 1.02rem; display: flex; align-items: center; gap: 0.5rem; }

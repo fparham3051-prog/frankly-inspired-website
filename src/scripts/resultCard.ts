@@ -56,7 +56,7 @@ export function cardText(d: CardData): string {
     d.answer,
     d.next,
     '',
-    `The check-up takes about 8 minutes: ${CHECKUP_URL}`,
+    `Free check-up, a first read in 30 seconds: ${CHECKUP_URL}`,
   ].filter((l, i) => l || i === 5).join('\n');
 }
 

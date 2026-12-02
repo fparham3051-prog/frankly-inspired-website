@@ -2937,3 +2937,4 @@ html.js .stage-portrait { opacity: 0; transform: translateY(36px) scale(0.985); 
 @media print { .results-more > summary, .legacy-addon, .results-email-form, .results-retake { display: none !important; } .results-more { border: 0; } }
 .assessment-intro { padding-top: clamp(2.5rem, 5vw, 3.5rem) !important; padding-bottom: clamp(2rem, 4vw, 2.75rem) !important; }
 .confirm-help { color: #5b6570; margin: 0 0 0.5rem; }
+.legacy-addon.is-prompt { border-color: var(--gold); box-shadow: inset 4px 0 0 var(--gold); background: #FBF6EC; }

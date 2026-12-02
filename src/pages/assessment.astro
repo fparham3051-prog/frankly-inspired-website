@@ -104,7 +104,7 @@ import GapPicker from '../components/GapPicker.astro';
           </form>
 
           <details class="legacy-addon" id="legacy-addon">
-            <summary><strong>Optional:</strong> could it run without you? Six yes-or-no questions, about a minute.</summary>
+            <summary id="legacy-addon-label"><strong>Optional:</strong> could it run without you? Six yes-or-no questions, about a minute.</summary>
             <form id="legacy-form" novalidate>
               <ArcSection part="legacy" />
               <div class="legacy-addon-submit">
@@ -468,6 +468,24 @@ import GapPicker from '../components/GapPicker.astro';
       wireCard(cardEl, card);
     }
 
+    // Legacy could change the recommendation (or answer their own question):
+    // say so and open the six questions. Otherwise they stay a quiet option.
+    const addon = document.getElementById('legacy-addon') as HTMLDetailsElement | null;
+    const addonLabel = document.getElementById('legacy-addon-label');
+    if (addon && addonLabel && !legacy) {
+      const t = getTrigger();
+      const founderSituation = t === 'founder' || t === 'transition';
+      const couldFlip = rec !== 'diagnostic' && sitIn.misses.length > 0;
+      const matters = founderSituation || couldFlip;
+      addon.classList.toggle('is-prompt', matters);
+      addon.open = matters;
+      addonLabel.innerHTML = matters
+        ? '<strong>Is your organization still run mostly by you?</strong> Six yes-or-no questions, about a minute. Your answers could change your next step.'
+        : '<strong>Optional:</strong> could it run without you? Six yes-or-no questions, about a minute.';
+    } else if (addon && legacy) {
+      addon.classList.remove('is-prompt');
+    }
+
     if (priorityEl) priorityEl.innerHTML = '';
     if (form && !update) recordAnswers('self-assessment', form, pct);
     renderPathway(document.getElementById('results-recommendation'), {
@@ -505,6 +523,13 @@ import GapPicker from '../components/GapPicker.astro';
     planArea = lowest.label;
 
     if (update) {
+      // Fill in the same anonymous record, so the Legacy numbers stay complete.
+      if (lastResults.ref && lastResults.legacyKeys) {
+        fetch(API_BASE + '/api/checkup-legacy', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: lastResults.ref, legacy: { markers: lastResults.legacyKeys } }),
+        }).catch(() => { /* best effort */ });
+      }
       document.getElementById('results-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       fetchBenchmarks(pct);
       return;

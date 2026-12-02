@@ -687,6 +687,9 @@ import GapPicker from '../components/GapPicker.astro';
       if (note && name) { note.textContent = `Your first read: ${name}. These questions confirm it, or show what really breaks first.`; note.hidden = false; }
       if (scroll) full!.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    // A resume link restores answers after the page loads (the link is read
+    // and removed from the address first), so open the questions when it does.
+    form?.addEventListener('checkup:resume', () => { if (full!.hidden) openFull(undefined, true); });
     if (resuming || inProgress) { openFull(undefined, false); return; }
     if (recent && saved) { openFull(saved.name, false); return; }
     full.hidden = true;

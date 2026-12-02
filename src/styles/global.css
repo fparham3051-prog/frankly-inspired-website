@@ -2917,3 +2917,23 @@ html.js .stage-portrait { opacity: 0; transform: translateY(36px) scale(0.985); 
 .result-card-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.9rem; }
 .result-card-status { font-size: 0.85rem; color: var(--charcoal); }
 @media print { .result-card-actions { display: none !important; } }
+
+/* Least-friction check-up (Dec 2026): first read, confirm it, results */
+.step-kicker { color: var(--gold-accessible); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.35rem; }
+.first-read-section { padding-top: 1rem; }
+.first-read-section .section-title, .confirm-head .section-title { margin-top: 0; }
+.first-read-skip { margin-top: 1rem; text-align: center; font-size: 0.92rem; }
+.first-read-home { scroll-margin-top: 80px; }
+.confirm-head { margin-bottom: 1.25rem; }
+.confirm-note { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: var(--radius-sm); padding: 0.75rem 1rem; margin: 0.5rem 0 0; }
+#full-checkup { scroll-margin-top: 80px; }
+.legacy-addon, .results-more { border: 1px solid var(--border); border-radius: var(--radius); background: #fff; margin: 1.25rem 0; }
+.legacy-addon > summary, .results-more > summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; color: var(--navy); list-style-position: inside; }
+.legacy-addon[open] > summary, .results-more[open] > summary { border-bottom: 1px solid var(--border); }
+.legacy-addon > form, .results-more > :not(summary) { margin-left: 1.25rem; margin-right: 1.25rem; }
+.results-more > :last-child { margin-bottom: 1.25rem; }
+.legacy-addon-submit { padding: 0.5rem 0 1.25rem; }
+.results-card-wrap + .results-email-form { margin-top: 0; }
+@media print { .results-more > summary, .legacy-addon, .results-email-form, .results-retake { display: none !important; } .results-more { border: 0; } }
+.assessment-intro { padding-top: clamp(2.5rem, 5vw, 3.5rem) !important; padding-bottom: clamp(2rem, 4vw, 2.75rem) !important; }
+.confirm-help { color: #5b6570; margin: 0 0 0.5rem; }

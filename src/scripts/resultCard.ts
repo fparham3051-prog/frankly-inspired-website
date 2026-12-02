@@ -25,7 +25,10 @@ export function nextStep(rec: 'diagnostic' | 'debrief' | 'self', pathName: strin
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
-export function cardHtml(d: CardData): string {
+export function cardHtml(d: CardData, primary?: { label: string; href: string; external: boolean }): string {
+  const main = primary
+    ? `<a class="btn btn-primary btn-small" href="${esc(primary.href)}"${primary.external ? ' target="_blank" rel="noopener"' : ''} data-card="main" data-track="card_main">${esc(primary.label)}</a>`
+    : '';
   return `
     <div class="result-card" id="result-card-face">
       <p class="result-card-kicker">Free Check-up &middot; ${esc(d.date)}</p>
@@ -37,8 +40,9 @@ export function cardHtml(d: CardData): string {
       <p class="result-card-foot">Frankly Inspired and Associates &middot; ${SITE}</p>
     </div>
     <div class="result-card-actions">
-      <button type="button" class="btn btn-primary btn-small" data-card="share" data-track="card_share">Share with my board</button>
-      <button type="button" class="btn btn-secondary btn-small" data-card="image" data-track="card_image">Save as image</button>
+      ${main}
+      <button type="button" class="btn btn-secondary btn-small" data-card="share" data-track="card_share">Share with my board</button>
+      <button type="button" class="btn btn-ghost btn-small" data-card="image" data-track="card_image">Save as image</button>
       <button type="button" class="btn btn-ghost btn-small" data-card="copy" data-track="card_copy">Copy the summary</button>
       <span class="result-card-status" role="status" aria-live="polite"></span>
     </div>`;

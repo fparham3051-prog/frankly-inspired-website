@@ -12,6 +12,7 @@
 // The stage is asked here, in the results, and remembered across tools in
 // this browser (localStorage key fi_stage). Nothing leaves the browser.
 
+import { CALENDLY_URL } from '../config';
 import { profileTeaserHtml } from './healthEngine';
 import { triggerRecHtml, triggerPath } from './trigger';
 
@@ -131,7 +132,7 @@ function recommendationHtml(chosen: StageKey | null): string {
     <div class="stage-choices" role="group" aria-label="Organization stage">${picker}</div>
     ${rec}
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="/#contact" data-track="pathway_diagnostic_click">Discuss Your Diagnostic</a>
+      <a class="btn btn-primary" href="${CALENDLY_URL}" target="_blank" rel="noopener" data-track="pathway_diagnostic_click">Book a call about the Diagnostic</a>
       <a class="btn btn-secondary" href="/consulting#pricing">See Pricing</a>
     </div>`;
 }

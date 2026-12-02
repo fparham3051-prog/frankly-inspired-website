@@ -1,4 +1,5 @@
 ---
+import GapPicker from '../components/GapPicker.astro';
 import SevenMark from '../components/SevenMark.astro';
 import { CALENDLY_URL, EMAIL, PHONE_DISPLAY, PHONE_TEL } from '../config';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -46,7 +47,7 @@ const dialSegs = dialAreas.map(([name, score], i) => {
           <h1 class="hero-h1-long" data-split>Know what to build next, what it costs, and how to fund it.</h1>
           <p class="hero-sub reveal">I find the gap that will break first as your nonprofit grows, put a price on fixing it, and help you close it in 90 days.</p>
           <div class="hero-ctas reveal">
-            <a class="btn btn-primary" href="/assessment" data-track="tool_start" data-tool="hero">Start the Free Check-up</a>
+            <a class="btn btn-primary" href="#first-read" data-track="first_read_start" data-tool="hero">Find your gap in 30 seconds</a>
             <a class="btn btn-secondary" href={CALENDLY_URL} target="_blank" rel="noopener" data-track="schedule_click">Schedule a Conversation</a>
           </div>
         </div>
@@ -86,6 +87,19 @@ const dialSegs = dialAreas.map(([name, score], i) => {
         <a class="hero-credential hero-credential-link" href="/assessment"><span>Free check-up in 8 minutes</span></a>
         <div class="hero-credential-divider" aria-hidden="true"></div>
         <a class="hero-credential hero-credential-link" href="/consulting#pricing"><span>Diagnostic from $2,000</span></a>
+      </div>
+    </section>
+
+    <!-- ============ FIRST READ (30 seconds) ============ -->
+    <!-- Time to the first useful answer: three questions, no form, no email.
+         The answer is remembered (fi_first_read), so the check-up opens
+         straight at "confirm it". -->
+    <section id="first-read" class="section first-read-home">
+      <div class="container">
+        <p class="tag-chip reveal"><SevenMark size={13} weak={2} />30 seconds</p>
+        <h2 class="section-title reveal">Which gap breaks first?</h2>
+        <p class="section-note reveal">Three questions. No email, nothing to sign up for.</p>
+        <GapPicker />
       </div>
     </section>
 

@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import RubricKey from '../components/RubricKey.astro';
 import QuestionSection from '../components/QuestionSection.astro';
 import ArcSection from '../components/ArcSection.astro';
+import GapPicker from '../components/GapPicker.astro';
 ---
 
 <BaseLayout
@@ -19,14 +20,24 @@ import ArcSection from '../components/ArcSection.astro';
     <!-- ============ INTRO ============ -->
     <section class="section assessment-intro">
       <div class="container narrow center">
-        <p class="eyebrow eyebrow-dark">About 8 minutes &middot; No sign-up</p>
+        <p class="eyebrow eyebrow-dark">A first read in 30 seconds &middot; No sign-up</p>
         <h1>Free Check-up</h1>
-        <p class="hero-sub-light">Four facts about your organization, 21 questions about how it runs, and six about whether it could run without you. Answer with what you could show evidence for.<span class="intro-more"> You'll see where you are on the path from idea to legacy, the gap that will break first, and a first step for the next 90 days. Your scores are saved anonymously, with no name or email. Need to stop partway? Save your progress and we'll email you a link to finish.</span></p>
+        <p class="hero-sub-light">Three questions give you a first read on the gap that will break first. About six more minutes confirm it and give you a 90-day first step.</p>
       </div>
     </section>
 
     <!-- ============ ASSESSMENT FORM ============ -->
-    <section class="section assessment-form-section alt-bg">
+    <!-- ============ FIRST READ (30 seconds) ============ -->
+    <section class="section first-read-section" id="first-read">
+      <div class="container">
+        <p class="step-kicker">Step 1 of 2 &middot; 30 seconds</p>
+        <h2 class="section-title">Which gap breaks first?</h2>
+        <GapPicker inline />
+        <p class="first-read-skip"><button type="button" class="link-btn" data-skip-first-read>Skip to the full check-up</button></p>
+      </div>
+    </section>
+
+    <section class="section assessment-form-section alt-bg" id="full-checkup">
       <div class="container narrow">
 
         <!-- Sticky progress indicator, kept in sync with which pillar-group
@@ -37,6 +48,12 @@ import ArcSection from '../components/ArcSection.astro';
           <span class="assessment-progress-track"><span class="assessment-progress-fill" id="assessment-progress-fill"></span></span>
         </div>
 
+        <div class="confirm-head" id="confirm-head">
+          <p class="step-kicker">Step 2 of 2 &middot; about 6 minutes</p>
+          <h2 class="section-title">Confirm it</h2>
+          <p class="confirm-help">Answer with what you could show evidence for. Scores are saved anonymously, with no name or email.</p>
+          <p class="confirm-note" id="first-read-note" hidden></p>
+        </div>
         <form id="assessment-form" novalidate>
           <ArcSection part="stage" />
 
@@ -56,8 +73,6 @@ import ArcSection from '../components/ArcSection.astro';
 
           <QuestionSection tool="self-assessment" index={7} />
 
-          <ArcSection part="legacy" />
-
           <div class="assessment-submit">
             <button type="submit" class="btn btn-primary">See My Results</button>
             <p class="form-status" id="assessment-status" role="status" aria-live="polite"></p>
@@ -68,62 +83,77 @@ import ArcSection from '../components/ArcSection.astro';
         <div class="assessment-results" id="assessment-results" hidden>
           <p class="print-only board-brief-head"><strong>Board brief: Free Check-up results</strong><br /><span id="brief-date"></span> &middot; Frankly Inspired and Associates &middot; franklyinspired.associates</p>
           <div class="results-card-wrap" id="results-card"></div>
-          <div class="results-score">
-            <span class="results-score-num" id="results-score-num"></span>
-            <span class="results-score-band" id="results-score-band"></span>
-          </div>
-          <p class="results-band-desc" id="results-band-desc"></p>
-          <p class="results-avg-overall" id="results-avg-overall" hidden></p>
-
-          <h3 class="subhead">By area</h3>
-          <div class="results-bars" id="results-bars"></div>
-
-          <div class="results-confidence" id="results-confidence" hidden></div>
-
-          <div class="results-priority" id="results-priority"></div>
-
-          <div class="results-recommendation" id="results-recommendation"></div>
-
-          <div class="results-tools">
-            <button type="button" class="btn btn-secondary btn-small" id="results-print" data-track="results_print">Print a one-page board brief</button>
-            <button type="button" class="btn btn-secondary btn-small" id="results-ics" data-track="results_plan_calendar">Add a 90-day starter plan to my calendar</button>
-            <button type="button" class="btn btn-ghost btn-small" id="results-checklist" data-track="results_plan_checklist">Download the checklist</button>
-          </div>
-
-          <div class="results-disclaimer">
-            <p>These scores come from your own answers. They're a starting point for a conversation, not an audit.</p>
-          </div>
-
-
-          <div class="results-cta">
-            <h3>Your next step: a free results debrief</h3>
-            <p>Bring these results to a short call. We'll pick the one area to work on first and sketch a 90-day plan. No cost.</p>
-            <div class="hero-ctas center">
-              <a class="btn btn-primary" href={CALENDLY_URL} target="_blank" rel="noopener" data-track="debrief_click">Book a Free Debrief</a>
-              <a class="btn btn-secondary" href="/consulting#pricing">See Pricing</a>
-            </div>
-          </div>
-
-          <div id="score-ref-cta" class="score-ref-cta" hidden></div>
 
           <form class="results-email-form" id="results-email-form" novalidate>
             <div class="hp-field" aria-hidden="true">
               <label for="hp_field_assessment">Leave this field blank</label>
               <input type="text" id="hp_field_assessment" name="hp_field" tabindex="-1" autocomplete="off" />
             </div>
-            <label for="results-email">Get these results by email, with a short note from Franklin on what stands out</label>
+            <label for="results-email">Email me this card and the full results, with a short note from Franklin</label>
             <div class="results-email-optional">
               <input type="text" id="results-name" name="name" placeholder="Your name (optional)" autocomplete="name" maxlength="80" aria-label="Your name (optional)" />
               <input type="text" id="results-org" name="orgName" placeholder="Organization (optional)" autocomplete="organization" maxlength="120" aria-label="Organization (optional)" />
             </div>
             <div class="results-email-row">
               <input type="email" id="results-email" name="email" placeholder="Email address" required />
-              <button type="submit" class="btn btn-secondary">Email My Results</button>
+              <button type="submit" class="btn btn-secondary">Email me my results</button>
             </div>
             <label class="results-email-remind"><input type="checkbox" id="results-email-remind" /> Also send me one reminder in 90 days to re-check my progress</label>
             <p class="results-email-consent">Franklin may follow up personally about your results. No mailing list; a reminder is sent once, then your address is deleted.</p>
             <p class="form-status" id="email-status" role="status" aria-live="polite"></p>
           </form>
+
+          <details class="legacy-addon" id="legacy-addon">
+            <summary><strong>Optional:</strong> could it run without you? Six yes-or-no questions, about a minute.</summary>
+            <form id="legacy-form" novalidate>
+              <ArcSection part="legacy" />
+              <div class="legacy-addon-submit">
+                <button type="submit" class="btn btn-secondary">Add Legacy Readiness to my results</button>
+                <p class="form-status" id="legacy-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </details>
+
+          <details class="results-more" id="results-more">
+            <summary>See the full breakdown: scores by area, your path, the 90-day plan and a board brief</summary>
+            <div class="results-score">
+              <span class="results-score-num" id="results-score-num"></span>
+              <span class="results-score-band" id="results-score-band"></span>
+            </div>
+            <p class="results-band-desc" id="results-band-desc"></p>
+            <p class="results-avg-overall" id="results-avg-overall" hidden></p>
+
+            <h3 class="subhead">By area</h3>
+            <div class="results-bars" id="results-bars"></div>
+
+            <div class="results-confidence" id="results-confidence" hidden></div>
+
+            <div class="results-priority" id="results-priority"></div>
+
+            <div class="results-recommendation" id="results-recommendation"></div>
+
+            <div class="results-tools">
+              <button type="button" class="btn btn-secondary btn-small" id="results-print" data-track="results_print">Print a one-page board brief</button>
+              <button type="button" class="btn btn-secondary btn-small" id="results-ics" data-track="results_plan_calendar">Add a 90-day starter plan to my calendar</button>
+              <button type="button" class="btn btn-ghost btn-small" id="results-checklist" data-track="results_plan_checklist">Download the checklist</button>
+            </div>
+
+            <div class="results-disclaimer">
+              <p>These scores come from your own answers. They're a starting point for a conversation, not an audit.</p>
+            </div>
+
+
+            <div class="results-cta">
+              <h3>Your next step: a free results debrief</h3>
+              <p>Bring these results to a short call. We'll pick the one area to work on first and sketch a 90-day plan. No cost.</p>
+              <div class="hero-ctas center">
+                <a class="btn btn-primary" href={CALENDLY_URL} target="_blank" rel="noopener" data-track="debrief_click">Book a Free Debrief</a>
+                <a class="btn btn-secondary" href="/consulting#pricing">See Pricing</a>
+              </div>
+            </div>
+
+            <div id="score-ref-cta" class="score-ref-cta" hidden></div>
+          </details>
 
           <button type="button" class="results-retake" id="results-retake">Retake the Assessment</button>
         </div>
@@ -140,7 +170,7 @@ import ArcSection from '../components/ArcSection.astro';
   import { readStage, measuredPath, gapFirst, minimumsCleared, readLegacy, arcHtml, legacyHtml } from '../scripts/arc';
   mountTriggerPicker(document.getElementById('assessment-form') as HTMLFormElement | null, 'self-assessment');
   enableStepper(document.getElementById('assessment-form') as HTMLFormElement | null);
-  import { recommend, shortAnswer, situationHtml, type Rec } from '../scripts/situation';
+  import { recommend, shortAnswer, situationHtml, recButton, type Rec } from '../scripts/situation';
   import { cardHtml, wireCard, nextStep } from '../scripts/resultCard';
   import { enableCheckupSave } from '../scripts/checkupSave';
   const saver = enableCheckupSave(document.getElementById('assessment-form') as HTMLFormElement | null);
@@ -331,6 +361,13 @@ import ArcSection from '../components/ArcSection.astro';
     a.href = URL.createObjectURL(new Blob([text], { type }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
+  // The full breakdown is folded away on screen; open it for print.
+  function openMore(scrollToId?: string) {
+    const more = document.getElementById('results-more') as HTMLDetailsElement | null;
+    if (more) more.open = true;
+    if (scrollToId) document.getElementById(scrollToId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  window.addEventListener('beforeprint', () => openMore());
   document.getElementById('results-print')?.addEventListener('click', () => {
     const d = document.getElementById('brief-date'); if (d) d.textContent = new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
     window.print();
@@ -352,7 +389,17 @@ import ArcSection from '../components/ArcSection.astro';
     download('90-day-starter-plan.txt', 'text/plain', lines.join('\n'));
   });
 
-  function renderResults(pillarScores: { num: number; label: string; service: string; anchor: string; deepDive: { href: string; label: string }[]; score: number }[]) {
+  type PillarScore = { num: number; label: string; service: string; anchor: string; deepDive: { href: string; label: string }[]; score: number };
+  let lastPillarScores: PillarScore[] | null = null;
+  const legacyForm = document.getElementById('legacy-form') as HTMLFormElement | null;
+  // Legacy Readiness is optional and asked after the results: it counts only
+  // once all six are answered.
+  const legacyDone = () => !!legacyForm && legacyForm.querySelectorAll('input[type="radio"]:checked').length >= 6;
+
+  // update: Legacy Readiness was added after the results. Redraw what it
+  // changes, without logging the check-up a second time.
+  function renderResults(pillarScores: PillarScore[], update = false) {
+    lastPillarScores = pillarScores;
     // Each area is 3 questions scored 1-5 (3-15). Composite runs from 3n
     // to 15n for n areas, mapped to 0-100% (evidence rubric: 0/25/50/75/100).
     const n = pillarScores.length;
@@ -387,7 +434,7 @@ import ArcSection from '../components/ArcSection.astro';
     const scoredPillars = pillarScores.map((p) => ({ ...p, pct: Math.round(((p.score - 3) / 12) * 100) }));
     const stageAnswers = form ? readStage(form) : { budget: -1, staff: -1, years: -1, decide: -1 };
     const measured = measuredPath(stageAnswers, getTrigger());
-    const legacy = form ? readLegacy(form) : null;
+    const legacy = legacyForm && legacyDone() ? readLegacy(legacyForm) : null;
     const gap = gapFirst(scoredPillars, measured.path);
     const lowest = scoredPillars.find((p) => p.label === gap.label) || scoredPillars[0];
 
@@ -416,12 +463,13 @@ import ArcSection from '../components/ArcSection.astro';
         next: nextStep(rec, measured.path ? STAGES[measured.path].name : ''),
         date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
       };
-      cardEl.innerHTML = cardHtml(card);
+      cardEl.innerHTML = cardHtml(card, recButton(rec));
+      cardEl.querySelector('[data-card="main"][href="#results-more"]')?.addEventListener('click', (e) => { e.preventDefault(); openMore('results-recommendation'); });
       wireCard(cardEl, card);
     }
 
     if (priorityEl) priorityEl.innerHTML = '';
-    if (form) recordAnswers('self-assessment', form, pct);
+    if (form && !update) recordAnswers('self-assessment', form, pct);
     renderPathway(document.getElementById('results-recommendation'), {
       tool: 'Nonprofit Sustainability Self-Assessment',
       items: scoredPillars.map((p) => ({ label: p.label, pct: p.pct, help: p.service })),
@@ -451,13 +499,22 @@ import ArcSection from '../components/ArcSection.astro';
       rec,
     };
     // Finished: saved progress (and any finish-later reminders) end here.
-    saver.finished(lastResults.ref || '');
+    if (!update) saver.finished(lastResults.ref || '');
 
     renderConfidence();
     planArea = lowest.label;
 
+    if (update) {
+      document.getElementById('results-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      fetchBenchmarks(pct);
+      return;
+    }
     if (form) form.hidden = true;
     if (progressEl) progressEl.hidden = true;
+    const confirmHead = document.getElementById('confirm-head');
+    if (confirmHead) confirmHead.hidden = true;
+    const firstRead = document.getElementById('first-read');
+    if (firstRead) firstRead.hidden = true;
     if (resultsEl) {
       resultsEl.hidden = false;
       try { localStorage.setItem('fi_checkup_done', String(Date.now())); } catch { /* optional */ }
@@ -574,6 +631,48 @@ import ArcSection from '../components/ArcSection.astro';
     });
   }
 
+  legacyForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const st = document.getElementById('legacy-status');
+    if (!legacyDone()) { if (st) st.textContent = 'Please answer all six.'; return; }
+    if (st) st.textContent = '';
+    if (lastPillarScores) renderResults(lastPillarScores, true);
+    (document.getElementById('legacy-addon') as HTMLDetailsElement | null)?.removeAttribute('open');
+  });
+
+  /* ---------- First read, then "confirm it" ----------
+     The three-question first read comes first. The full check-up opens when
+     they ask for it, or straight away for anyone coming back to finish, with
+     a resume link, or with a first read from the home page. */
+  (function firstReadFlow() {
+    const first = document.getElementById('first-read');
+    const full = document.getElementById('full-checkup');
+    const note = document.getElementById('first-read-note');
+    if (!first || !full) return;
+    let saved: { name?: string; at?: number } | null = null;
+    try { saved = JSON.parse(localStorage.getItem('fi_first_read') || 'null'); } catch { /* none */ }
+    const recent = !!saved && !!saved.at && Date.now() - saved.at < 30 * 864e5;
+    let inProgress = false;
+    try { inProgress = !!localStorage.getItem('fi_checkup_progress'); } catch { /* none */ }
+    const resuming = new URLSearchParams(location.search).has('resume');
+
+    function openFull(name?: string, scroll = true) {
+      full!.hidden = false;
+      first!.hidden = true;
+      if (note && name) { note.textContent = `Your first read: ${name}. These questions confirm it, or show what really breaks first.`; note.hidden = false; }
+      if (scroll) full!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (resuming || inProgress) { openFull(undefined, false); return; }
+    if (recent && saved) { openFull(saved.name, false); return; }
+    full.hidden = true;
+    first.addEventListener('gp:continue', () => {
+      let s2: { name?: string } | null = null;
+      try { s2 = JSON.parse(localStorage.getItem('fi_first_read') || 'null'); } catch { /* none */ }
+      openFull(s2?.name);
+    });
+    first.querySelector('[data-skip-first-read]')?.addEventListener('click', () => openFull());
+  })();
+
   const retakeBtn = document.getElementById('results-retake');
   if (retakeBtn) {
     retakeBtn.addEventListener('click', () => {
@@ -585,6 +684,11 @@ import ArcSection from '../components/ArcSection.astro';
         progressFill.style.width = 100 / pillarGroups.length + '%';
       }
       form?.reset();
+      legacyForm?.reset();
+      const confirmHead = document.getElementById('confirm-head');
+      if (confirmHead) confirmHead.hidden = false;
+      const more = document.getElementById('results-more') as HTMLDetailsElement | null;
+      if (more) more.open = false;
       form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }

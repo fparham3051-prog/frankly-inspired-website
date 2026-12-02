@@ -14,6 +14,7 @@
 //   debrief:    everything else. A free 30-minute call to decide.
 
 import { TRIGGERS, type TriggerKey } from './trigger';
+import { CALENDLY_URL } from '../config';
 
 export type Rec = 'diagnostic' | 'debrief' | 'self';
 export interface SituationInput {
@@ -80,9 +81,9 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 export function situationHtml(i: SituationInput, r: Rec): string {
   const t = i.trigger && i.trigger !== 'checkup' ? TRIGGERS[i.trigger] : null;
   const cta = r === 'diagnostic'
-    ? `<a class="btn btn-primary" href="/#contact" data-track="situation_diagnostic_click">Discuss the Diagnostic</a>`
+    ? `<a class="btn btn-primary" href="${CALENDLY_URL}" target="_blank" rel="noopener" data-track="situation_diagnostic_click">Book a call about the Diagnostic</a>`
     : r === 'debrief'
-      ? `<a class="btn btn-primary" href="/#contact" data-track="situation_debrief_click">Book the Free Debrief</a>`
+      ? `<a class="btn btn-primary" href="${CALENDLY_URL}" target="_blank" rel="noopener" data-track="situation_debrief_click">Book the free debrief</a>`
       : `<a class="btn btn-secondary" href="#results-recommendation" data-track="situation_self_click">See the 90-day step</a>`;
   return `
     <div class="situation-answer">
@@ -91,4 +92,11 @@ export function situationHtml(i: SituationInput, r: Rec): string {
       <p><strong>My recommendation:</strong> ${esc(recommendationText(r, i))}</p>
       <div class="hero-ctas">${cta}</div>
     </div>`;
+}
+
+/** The one button under the results card: the yes goes straight to the calendar. */
+export function recButton(r: Rec): { label: string; href: string; external: boolean } {
+  if (r === 'diagnostic') return { label: 'Book a call about the Diagnostic', href: CALENDLY_URL, external: true };
+  if (r === 'debrief') return { label: 'Book the free debrief', href: CALENDLY_URL, external: true };
+  return { label: 'See your 90-day step', href: '#results-more', external: false };
 }

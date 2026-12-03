@@ -1,2 +1,2 @@
-Built output of the Astro site (branch astro-rebuild, commit 0771c07).
+Built output of the Astro site (branch astro-rebuild, commit db0f85f).
 Do not edit here; edit astro-rebuild and run scripts/publish-to-domain.sh.
